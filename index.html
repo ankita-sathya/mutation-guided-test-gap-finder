@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutation-Guided Test Gap Finder</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+        }
+        textarea, pre {
+            background-color: #282828;
+            border: none;
+            color: #d4d4d4;
+            padding: 10px;
+            width: 100%;
+        }
+        button {
+            background-color: #555;
+            border: none;
+            color: #d4d4d4;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #777;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mutation-Guided Test Gap Finder</h1>
+    <textarea id="input" rows="10" cols="50">def foo(x): return x + 1</textarea><br>
+    <button id="run">Run</button><br>
+    <pre id="output"></pre>
+
+    <script>
+        function simulateCodeMutations(code) {
+            return {"mutations": [code + "_mutated"]};
+        }
+
+        function simulateSignalMutations(signal) {
+            return {"mutations": [signal + "_mutated"]};
+        }
+
+        function measureFaultDetectionStrength(mutations) {
+            return {"strength": mutations.length};
+        }
+
+        function demo() {
+            const code = document.getElementById('input').value;
+            const signal = "signal_1";
+            const mutations = simulateCodeMutations(code)["mutations"].concat(simulateSignalMutations(signal)["mutations"]);
+            return measureFaultDetectionStrength(mutations);
+        }
+
+        document.getElementById('run').addEventListener('click', () => {
+            const result = demo();
+            document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+        });
+
+        window.onload = () => {
+            const result = demo();
+            document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+        };
+    </script>
+</body>
+</html>
